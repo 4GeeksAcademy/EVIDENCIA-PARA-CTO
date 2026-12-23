@@ -1,0 +1,142 @@
+Resources-after.txt
+Last login: Wed Dec 23 13:03:57 on ttys000
+kilmarysvalentinaleonquiroga@MacKil ~ % ssh root@68.183.123.126
+root@68.183.123.126's password: 
+Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-204-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Wed Dec 23 17:13:31 UTC 2026
+
+  System load:  0.07               Processes:             94
+  Usage of /:   10.7% of 24.05GB   Users logged in:       0
+  Memory usage: 22%                IPv4 address for eth0: 68.183.123.126
+  Swap usage:   0%                 IPv4 address for eth0: 10.10.0.98
+
+Expanded Security Maintenance for Applications is not enabled.
+
+11 updates can be applied immediately.
+1 of these updates is a standard security update.
+To see these additional updates run: apt list --upgradable
+
+Enable ESM Apps to receive additional future security updates.
+See https://ubuntu.com/esm or run: sudo pro status
+
+============================================================
+cloud-init mitigated CVE-2026-122155 during package upgrade.
+Run sudo cloud-init query ds to determine if any sensitive
+data should be changed for (admin_pass).
+Once evaluated, remove /etc/update-motd.d/93-cve-cloud-init
+
+Details at https://nvd.nist.gov/vuln/detail/cve-2026-122155.
+============================================================
+
+*** System restart required ***
+
+The programs included with the Ubuntu system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Ubuntu comes with ABSOLUTELY NO WARRANTY, to the extent permitted by
+applicable law.
+
+root@bc-vps-744:~# hostname
+whoami
+bc-vps-744
+root
+root@bc-vps-744:~# 
+root@bc-vps-744:~# cat /etc/os-release
+free -h
+df -h
+systemctl list-units --type=service --state=running
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=jammy
+               total        used        free      shared  buff/cache   available
+Mem:           957Mi       180Mi        71Mi       4.0Mi       705Mi       615Mi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs            96M  1.1M   95M   2% /run
+/dev/vda1        25G  2.6G   22G  11% /
+tmpfs           479M     0  479M   0% /dev/shm
+tmpfs           5.0M     0  5.0M   0% /run/lock
+/dev/vda15      105M  6.1M   99M   6% /boot/efi
+tmpfs            96M  4.0K   96M   1% /run/user/0
+  UNIT                        LOAD   ACTIVE SUB     DESCRIPTION                                   
+  cron.service                loaded active running Regular background program processing daemon
+  dbus.service                loaded active running D-Bus System Message Bus
+  droplet-agent.service       loaded active running The DigitalOcean Droplet Agent
+  getty@tty1.service          loaded active running Getty on tty1
+  multipathd.service          loaded active running Device-Mapper Multipath Device Controller
+  networkd-dispatcher.service loaded active running Dispatcher daemon for systemd-networkd
+  packagekit.service          loaded active running PackageKit Daemon
+  polkit.service              loaded active running Authorization Manager
+  rsyslog.service             loaded active running System Logging Service
+  serial-getty@ttyS0.service  loaded active running Serial Getty on ttyS0
+  snapd.service               loaded active running Snap Daemon
+  ssh.service                 loaded active running OpenBSD Secure Shell server
+  systemd-journald.service    loaded active running Journal Service
+  systemd-logind.service      loaded active running User Login Management
+  systemd-networkd.service    loaded active running Network Configuration
+  systemd-resolved.service    loaded active running Network Name Resolution
+  systemd-timesyncd.service   loaded active running Network Time Synchronization
+  systemd-udevd.service       loaded active running Rule-based Manager for Device Events and Files
+  unattended-upgrades.service loaded active running Unattended Upgrades Shutdown
+  user@0.service              loaded active running User Manager for UID 0
+
+LOAD   = Reflects whether the unit definition was properly loaded.
+ACTIVE = The high-level unit activation state, i.e. generalization of SUB.
+SUB    = The low-level unit activation state, values depend on unit type.
+20 loaded units listed.
+root@bc-vps-744:~# {
+  echo "=== SO ==="
+  cat /etc/os-release
+  echo "=== RAM (BEFORE) ==="
+  free -h
+  echo "=== DISCO (BEFORE) ==="
+  df -h
+  echo "=== SERVICIOS ==="
+  systemctl list-units --type=service --state=running
+} > resources-before.txt
+root@bc-vps-744:~# sudo systemctl disable --now <systemctl disable --now>
+-bash: syntax error near unexpected token `newline'
+root@bc-vps-744:~# sudo systemctl disable --now <snapd.service>
+-bash: syntax error near unexpected token `newline'
+root@bc-vps-744:~# sudo systemctl disable --now snapd.service
+Removed /etc/systemd/system/multi-user.target.wants/snapd.service.
+Warning: Stopping snapd.service, but it can still be activated by:
+  snapd.socket
+root@bc-vps-744:~# sudo systemctl disable --now multopathd.service
+Failed to disable unit: Unit file multopathd.service does not exist.
+root@bc-vps-744:~# sudo systemctl disable --now multipathd.service
+Removed /etc/systemd/system/sockets.target.wants/multipathd.socket.
+Removed /etc/systemd/system/multipath-tools.service.
+Removed /etc/systemd/system/sysinit.target.wants/multipathd.service.
+Warning: Stopping multipathd.service, but it can still be activated by:
+  multipathd.socket
+root@bc-vps-744:~# sudo systemctl disable --now packagekit.service
+root@bc-vps-744:~# 
+root@bc-vps-744:~# {
+  echo "ESTADO: El VPS está optimizado y listo para los despliegues de la compañía."
+  echo ""
+  echo "=== SISTEMA OPERATIVO ==="
+  cat /etc/os-release
+  echo ""
+  echo "=== MEMORIA RAM (AFTER) ==="
+  free -h
+  echo ""
+  echo "=== DISCO (AFTER) ==="
+  df -h
+} > resources-after.txt
+root@bc-vps-744:~# 

@@ -1,0 +1,44 @@
+Last login: Wed Dec 23 13:03:57 on ttys000
+kilmarysvalentinaleonquiroga@MacKil ~ % ssh root@68.183.123.126
+root@68.183.123.126's password: 
+Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-204-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Wed Dec 23 17:13:31 UTC 2026
+
+  System load:  0.07               Processes:             94
+  Usage of /:   10.7% of 24.05GB   Users logged in:       0
+  Memory usage: 22%                IPv4 address for eth0: 68.183.123.126
+  Swap usage:   0%                 IPv4 address for eth0: 10.10.0.98
+
+Expanded Security Maintenance for Applications is not enabled.
+
+11 updates can be applied immediately.
+1 of these updates is a standard security update.
+To see these additional updates run: apt list --upgradable
+
+Enable ESM Apps to receive additional future security updates.
+See https://ubuntu.com/esm or run: sudo pro status
+
+============================================================
+cloud-init mitigated CVE-2026-122155 during package upgrade.
+Run sudo cloud-init query ds to determine if any sensitive
+data should be changed for (admin_pass).
+Once evaluated, remove /etc/update-motd.d/93-cve-cloud-init
+
+Details at https://nvd.nist.gov/vuln/detail/cve-2026-122155.
+============================================================
+
+*** System restart required ***
+
+The programs included with the Ubuntu system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Ubuntu comes with ABSOLUTELY NO WARRANTY, to the extent permitted by
+applicable law.
+
+root@bc-vps-744:~# 
